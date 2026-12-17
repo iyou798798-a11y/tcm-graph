@@ -3,7 +3,7 @@
  * 在线打开一次即拿到新版；离线时照常打开。
  * 想强制清掉旧缓存：把 CACHE 的版本号 +1。
  */
-const CACHE = 'tcm-graph-v3';
+const CACHE = 'tcm-graph-v4';
 const CORE = ['./', './index.html'];
 
 self.addEventListener('install', e => {
