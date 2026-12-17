@@ -3,7 +3,7 @@
  * 在线打开一次即拿到新版；离线时照常打开。
  * 想强制清掉旧缓存：把 CACHE 的版本号 +1。
  */
-const CACHE = 'tcm-graph-v2';
+const CACHE = 'tcm-graph-v3';
 const CORE = ['./', './index.html'];
 
 self.addEventListener('install', e => {
@@ -35,11 +35,12 @@ self.addEventListener('fetch', e => {
   e.respondWith(
     caches.open(CACHE).then(c =>
       c.match(key).then(cached => {
+        // 网络优先：在线永远拿最新，离线才回退缓存
         const net = fetch(req, { cache: 'no-cache' }).then(res => {
           if (res && res.ok) c.put(key, res.clone());
           return res;
         }).catch(() => cached);
-        return cached || net;
+        return net.then(r => r || cached);
       })
     )
   );
